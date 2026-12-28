@@ -1,0 +1,14 @@
+**
+!requirements*.txt
+!pyproject.toml
+!app/
+!app/**/*.py
+!app/**/*.js
+!app/web/static/*.css
+!app/web/static/*.html
+!tests/
+!tests/**/*.py
+**/__pycache__/
+**/.env*
+**/*.db*
+**/*.sqlite*

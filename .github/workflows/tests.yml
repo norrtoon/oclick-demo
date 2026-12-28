@@ -1,0 +1,19 @@
+name: Tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: docker build --target test .
+      - run: |
+          for file in app/demo.js app/web/static/*.js; do node --check "$file"; done
+      - run: docker compose up --build --wait --wait-timeout 90
+      - run: curl --fail http://127.0.0.1:8765/health
+      - if: always()
+        run: docker compose down
